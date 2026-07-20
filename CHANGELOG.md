@@ -1,0 +1,25 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-07-16
+
+### Added
+
+- Initial X11/Linux release, ported from [Usage Monitor for Claude](https://github.com/jens-duttke/usage-monitor-for-claude) v1.18.0 (Windows) - see `MIGRATION_PLAN.md` for the full architectural reasoning behind the port
+- Native GTK3 UI throughout (no embedded browser, no HTML/CSS/JS) - account info, dynamically detected usage bars, extra usage, and a status line, all rendered with the desktop's actual GTK theme
+- Idle detection via the XScreenSaver X extension; screen-lock detection via a D-Bus probe cascade (`org.freedesktop.login1`, `org.gnome.ScreenSaver`, `org.freedesktop.ScreenSaver`, `org.xfce.ScreenSaver`), falling back to idle-time alone when no interface answers
+- POSIX file-lock-based single-instance enforcement with a replace-running-instance prompt
+- `.desktop`-file-based autostart, per the freedesktop.org Autostart Specification
+- Desktop notifications via `org.freedesktop.Notifications` (libnotify)
+- App-menu action surface (show, autostart toggle, test event commands, restart, project link, quit) replacing the Windows version's tray context menu
+- All Windows-only features carried over in spirit: adaptive polling, smart threshold alerts (time-aware mode), reset notifications, automatic token refresh, event commands, 13-language i18n, and full settings-file customization
+
+### Deferred
+
+- Tray-icon support is deferred out of scope for this release - see `MIGRATION_PLAN.md`'s "Deferred: tray icon" section for why, and the plan for `AyatanaAppIndicator3`-based tray support in a future release

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Xclaude Usage
+Comment=Monitor Claude usage quotas
+Exec=xclaude-usage
+Icon=xclaude-usage
+Terminal=false
+Categories=Utility;
