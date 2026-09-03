@@ -16,7 +16,8 @@ from typing import TYPE_CHECKING, Any
 
 import gi
 gi.require_version('Gtk', '3.0')
-from gi.repository import Gio, Gtk
+gi.require_version('Pango', '1.0')
+from gi.repository import Gio, Gtk, Pango
 
 from .bars import UsageBarWidget
 from .claude_cli import CHANGELOG_URL, find_installations
@@ -32,6 +33,7 @@ if TYPE_CHECKING:
 WINDOW_TITLE = 'Xclaude Usage'
 _DEFAULT_WIDTH = 340
 _DEFAULT_HEIGHT = 400
+_STATUS_MAX_WIDTH_CHARS = 40
 
 
 def _usage_entries(usage: dict[str, Any]) -> list[tuple[str, dict[str, Any] | None, int | None]]:
@@ -62,7 +64,13 @@ class MainWindow(Gtk.ApplicationWindow):
         self.set_default_size(_DEFAULT_WIDTH, _DEFAULT_HEIGHT)
         self.set_resizable(True)
 
+        # The status line carries error messages of arbitrary length.  Without
+        # ellipsizing, their width becomes the window's minimum width - the
+        # window then grows to fit an error and cannot be narrowed again while
+        # it shows.  max-width-chars additionally caps the natural width.
         self._status_label = _dim_label('')
+        self._status_label.set_ellipsize(Pango.EllipsizeMode.END)
+        self._status_label.set_max_width_chars(_STATUS_MAX_WIDTH_CHARS)
 
         root_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         root_box.set_border_width(8)
@@ -136,7 +144,9 @@ class MainWindow(Gtk.ApplicationWindow):
         """Update only the status line's text - called every second so the
         "updated N ago" / "next update in N" text keeps counting between
         actual data refreshes."""
-        self._status_label.set_text(self._status_text(snap, next_poll_time))
+        status_text = self._status_text(snap, next_poll_time)
+        self._status_label.set_text(status_text)
+        self._status_label.set_tooltip_text(status_text or None)
 
     def _build_account_section(self, profile: dict[str, Any]) -> Gtk.Widget:
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)

@@ -15,7 +15,7 @@ from gi.repository import Gtk
 import unittest
 
 from usage_monitor_for_claude.cache import CacheSnapshot
-from usage_monitor_for_claude.main_window import MainWindow, WINDOW_TITLE
+from usage_monitor_for_claude.main_window import _DEFAULT_WIDTH, MainWindow, WINDOW_TITLE
 
 
 def _snapshot(**overrides) -> CacheSnapshot:
@@ -75,6 +75,36 @@ class TestRefreshContent(unittest.TestCase):
         )
         self.window.refresh(snap, None)  # should not raise
         self.assertGreater(len(self.window._content_box.get_children()), 1)
+
+
+class TestStatusWidth(unittest.TestCase):
+    """The status line must never drive the window's minimum width - an error
+    message would otherwise widen the window beyond what the user can shrink
+    back (see the ellipsize setup in MainWindow.__init__)."""
+
+    LONG_ERROR = 'HTTPSConnectionPool(host=api.anthropic.com, port=443): Max retries exceeded - failed to establish a new connection'
+
+    def setUp(self):
+        self.app = Gtk.Application(application_id='io.github.levzkiraly.xclaude-usage.test-width')
+        self.window = MainWindow(self.app)
+
+    def tearDown(self):
+        self.window.destroy()
+
+    def test_long_error_does_not_raise_minimum_width(self):
+        self.window.refresh(_snapshot(), None)
+        baseline = self.window.get_preferred_width().minimum_width
+
+        self.window.refresh(_snapshot(last_error=self.LONG_ERROR), None)
+        self.assertLessEqual(self.window.get_preferred_width().minimum_width, baseline)
+
+    def test_long_error_does_not_raise_natural_width_beyond_default(self):
+        self.window.refresh(_snapshot(last_error=self.LONG_ERROR), None)
+        self.assertLessEqual(self.window.get_preferred_width().natural_width, _DEFAULT_WIDTH)
+
+    def test_full_status_text_available_as_tooltip(self):
+        self.window.refresh(_snapshot(last_error=self.LONG_ERROR), None)
+        self.assertIn(self.LONG_ERROR, self.window._status_label.get_tooltip_text())
 
 
 class TestStatusText(unittest.TestCase):
