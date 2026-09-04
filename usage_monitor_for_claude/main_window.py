@@ -100,12 +100,22 @@ class MainWindow(Gtk.ApplicationWindow):
         menu = Gio.Menu()
         menu.append(T['autostart'], 'app.toggle-autostart')
 
+        # Each test entry is disabled unless its event command is configured in
+        # the settings file.  A GMenu item carries no tooltip, so the always-
+        # enabled help entry in its own section is what explains the greying out.
+        test_items = Gio.Menu()
+        test_items.append(T['test_reset_5h'], 'app.test-reset-5h')
+        test_items.append(T['test_reset_7d'], 'app.test-reset-7d')
+        test_items.append(T['test_threshold_5h'], 'app.test-threshold-5h')
+        test_items.append(T['test_threshold_7d'], 'app.test-threshold-7d')
+        test_items.append(T['test_startup'], 'app.test-startup')
+
+        test_help = Gio.Menu()
+        test_help.append(T['test_commands_help'], 'app.open-event-commands-docs')
+
         test_menu = Gio.Menu()
-        test_menu.append(T['test_reset_5h'], 'app.test-reset-5h')
-        test_menu.append(T['test_reset_7d'], 'app.test-reset-7d')
-        test_menu.append(T['test_threshold_5h'], 'app.test-threshold-5h')
-        test_menu.append(T['test_threshold_7d'], 'app.test-threshold-7d')
-        test_menu.append(T['test_startup'], 'app.test-startup')
+        test_menu.append_section(None, test_items)
+        test_menu.append_section(None, test_help)
         menu.append_submenu(T['test_commands'], test_menu)
 
         menu.append(T['restart'], 'app.restart')

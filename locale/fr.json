@@ -17,6 +17,7 @@
     "test_threshold_5h": "Seuil (5 heures)",
     "test_threshold_7d": "Seuil (7 jours)",
     "test_startup": "Démarrage",
+    "test_commands_help": "Que sont les commandes d'événements ?",
     "resets_in": "Réinitialisation dans {duration} ({clock})",
     "resets_tomorrow": "Réinitialisation demain, {clock}",
     "resets_weekday": "Réinitialisation {day}, {clock}",

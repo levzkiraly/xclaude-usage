@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - The app menu's autostart item is now labelled "Start at login" instead of "Start with Windows" - the leftover Windows wording did not describe what the item does on Linux
+- The app menu's "Test event commands" submenu now ends with a "What are event commands?" entry that opens the documentation - previously its items were greyed out with nothing to explain that they need event commands configured first
 
 ### Fixed
 

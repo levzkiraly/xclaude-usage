@@ -26,7 +26,7 @@ from gi.repository import Gdk, Gio, GLib, Gtk
 from .api import api_headers
 from .autostart import is_autostart_enabled, set_autostart, sync_autostart_path
 from .cache import UsageCache
-from .claude_cli import PROJECT_URL
+from .claude_cli import EVENT_COMMANDS_DOCS_URL, PROJECT_URL
 from .command import run_event_command
 from .formatting import elapsed_pct, field_period, format_credits, parse_field_name, popup_label
 from .i18n import T
@@ -173,6 +173,7 @@ class XclaudeUsageApp(Gtk.Application):
 
         add('restart', self._on_restart)
         add('open-project', self._on_open_project)
+        add('open-event-commands-docs', self._on_open_event_commands_docs)
         add('quit', self._on_quit)
         add('test-reset-5h', self._on_test_reset_5h, enabled=bool(ON_RESET_COMMAND))
         add('test-reset-7d', self._on_test_reset_7d, enabled=bool(ON_RESET_COMMAND))
@@ -197,6 +198,9 @@ class XclaudeUsageApp(Gtk.Application):
 
     def _on_open_project(self, _action: Gio.SimpleAction, _param: None) -> None:
         webbrowser.open(PROJECT_URL)
+
+    def _on_open_event_commands_docs(self, _action: Gio.SimpleAction, _param: None) -> None:
+        webbrowser.open(EVENT_COMMANDS_DOCS_URL)
 
     def _on_quit(self, _action: Gio.SimpleAction, _param: None) -> None:
         self.quit()

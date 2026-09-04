@@ -10,12 +10,29 @@ from __future__ import annotations
 
 import gi
 gi.require_version('Gtk', '3.0')
-from gi.repository import Gtk
+from gi.repository import Gio, Gtk
 
 import unittest
 
+from usage_monitor_for_claude.app import XclaudeUsageApp
 from usage_monitor_for_claude.cache import CacheSnapshot
 from usage_monitor_for_claude.main_window import _DEFAULT_WIDTH, MainWindow, WINDOW_TITLE
+
+
+def _menu_action_names(menu: Gio.MenuModel) -> list[str]:
+    """Collect every action name reachable from *menu*, descending into
+    sections and submenus."""
+    names = []
+    for index in range(menu.get_n_items()):
+        for link in (Gio.MENU_LINK_SECTION, Gio.MENU_LINK_SUBMENU):
+            child = menu.get_item_link(index, link)
+            if child is not None:
+                names.extend(_menu_action_names(child))
+
+        value = menu.get_item_attribute_value(index, Gio.MENU_ATTRIBUTE_ACTION, None)
+        if value is not None:
+            names.append(value.get_string())
+    return names
 
 
 def _snapshot(**overrides) -> CacheSnapshot:
@@ -42,6 +59,66 @@ class TestWindowSetup(unittest.TestCase):
 
     def test_title(self):
         self.assertEqual(self.window.get_title(), WINDOW_TITLE)
+
+
+class TestMenu(unittest.TestCase):
+    """Tests for the header menu's structure."""
+
+    def setUp(self):
+        self.app = Gtk.Application(application_id='io.github.levzkiraly.xclaude-usage.test-menu')
+        self.window = MainWindow(self.app)
+
+    def tearDown(self):
+        self.window.destroy()
+
+    def _test_submenu(self):
+        menu = self.window._menu_button.get_menu_model()
+        for index in range(menu.get_n_items()):
+            submenu = menu.get_item_link(index, Gio.MENU_LINK_SUBMENU)
+            if submenu is not None:
+                return submenu
+        self.fail('no submenu found in the header menu')
+
+    def test_test_commands_submenu_offers_docs_entry(self):
+        """The test entries are disabled whenever their event command is not
+        configured, so the submenu must always carry the help entry that
+        explains why - see docs/event-commands.md."""
+        actions = _menu_action_names(self._test_submenu())
+        self.assertIn('app.open-event-commands-docs', actions)
+
+    def test_test_commands_submenu_keeps_all_test_entries(self):
+        actions = _menu_action_names(self._test_submenu())
+        expected = [
+            'app.test-reset-5h', 'app.test-reset-7d',
+            'app.test-threshold-5h', 'app.test-threshold-7d', 'app.test-startup',
+        ]
+        for action in expected:
+            self.assertIn(action, actions)
+
+
+class TestMenuActionsExist(unittest.TestCase):
+    """Every ``app.*`` action the menu references must be registered.
+
+    A menu entry pointing at an unregistered action is silently rendered
+    disabled forever, with nothing on screen to say why.
+    """
+
+    def setUp(self):
+        self.app = XclaudeUsageApp()
+        self.app._register_actions()
+        self.window = MainWindow(self.app)
+
+    def tearDown(self):
+        self.window.destroy()
+
+    def test_every_menu_action_is_registered(self):
+        menu = self.window._menu_button.get_menu_model()
+        for name in _menu_action_names(menu):
+            with self.subTest(action=name):
+                self.assertTrue(name.startswith('app.'), f'unexpected action prefix: {name}')
+                # lookup_action, not has_action - the latter asserts the app is
+                # registered with GLib, which only happens inside .run().
+                self.assertIsNotNone(self.app.lookup_action(name[len('app.'):]))
 
 
 class TestRefreshContent(unittest.TestCase):

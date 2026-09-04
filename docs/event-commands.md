@@ -22,6 +22,7 @@ When `on_reset_command` is configured, the app briefly wakes from idle/lock paus
 
 > [!TIP]
 > Use the **Test event commands** submenu in the app menu to fire your configured commands with sample data. This lets you verify your command and script setup without waiting for a real event.
+> Each entry stays greyed out until the event command it tests is configured, so on a fresh install the whole submenu is disabled except its **What are event commands?** entry, which opens this page.
 
 ## Examples
 

@@ -17,6 +17,7 @@
     "test_threshold_5h": "阈值 (5小时)",
     "test_threshold_7d": "阈值 (7天)",
     "test_startup": "启动",
+    "test_commands_help": "什么是事件命令？",
     "resets_in": "{duration}后重置 ({clock})",
     "resets_tomorrow": "明天重置，{clock}",
     "resets_weekday": "{day}重置，{clock}",

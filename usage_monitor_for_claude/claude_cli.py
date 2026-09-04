@@ -59,8 +59,9 @@ _EXTENSION_PREFIX = 'anthropic.claude-code-'
 
 CHANGELOG_URL = 'https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md'
 PROJECT_URL = 'https://github.com/levzkiraly/xclaude-usage'
+EVENT_COMMANDS_DOCS_URL = 'https://github.com/levzkiraly/xclaude-usage/blob/main/docs/event-commands.md'
 
-__all__ = ['CLAUDE_CLI_PATH', 'CHANGELOG_URL', 'PROJECT_URL', 'ClaudeInstallation', 'RefreshResult', 'cli_version', 'find_installations', 'refresh_token']
+__all__ = ['CLAUDE_CLI_PATH', 'CHANGELOG_URL', 'EVENT_COMMANDS_DOCS_URL', 'PROJECT_URL', 'ClaudeInstallation', 'RefreshResult', 'cli_version', 'find_installations', 'refresh_token']
 
 # Cache: path → (mtime, version) - avoids re-running subprocess when the binary hasn't changed
 _version_cache: dict[Path, tuple[float, str]] = {}
