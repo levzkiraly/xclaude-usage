@@ -107,6 +107,12 @@ Prioritize readability and auditability - users handle credentials and must be a
 - When adding new imports: check if PyInstaller detects them automatically; if not, add to `hiddenimports`
 - PyGObject/GTK3 itself is expected to be installed system-wide, not bundled - do not add `gi`'s native typelibs to `datas`/`binaries`
 
+## Running Instance
+
+- The installed app (`~/.local/bin/xclaude-usage`) is a frozen PyInstaller bundle - it does not read the source tree. Source edits have no effect on it until it is rebuilt (`python build.py`) and reinstalled
+- When a report describes the app's observed runtime behavior, the fix is not delivered until it runs in the user's instance: rebuild, reinstall, restart, and verify against the live window - not just the test suite
+- For iterating during development, run from source (`python -m usage_monitor_for_claude`) rather than rebuilding - it picks up edits on restart instead of costing a ~2.5 minute build
+
 ## README
 
 - Keep the feature list and descriptions in `README.md` in sync when adding, changing, or removing user-facing features
@@ -134,7 +140,7 @@ Prioritize readability and auditability - users handle credentials and must be a
 
 ## Git
 
-- **NEVER create commits** - only suggest commit messages when asked, the user commits manually
+- NEVER create commits without explicit user instruction
 - Never push, tag, or run any destructive git operations
 
 ## Execution
