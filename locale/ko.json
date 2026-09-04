@@ -8,7 +8,7 @@
     "session_label": "세션 ({suffix})",
     "weekly_label": "주간 ({suffix})",
     "quit": "종료",
-    "autostart": "Windows 시작 시 실행",
+    "autostart": "로그인 시 실행",
     "restart": "다시 시작",
     "menu_project": "GitHub 프로젝트",
     "test_commands": "이벤트 명령 테스트",

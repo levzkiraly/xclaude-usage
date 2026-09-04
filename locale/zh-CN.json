@@ -8,7 +8,7 @@
     "session_label": "会话（{suffix}）",
     "weekly_label": "每周（{suffix}）",
     "quit": "退出",
-    "autostart": "开机自启动",
+    "autostart": "登录时启动",
     "restart": "重新启动",
     "menu_project": "GitHub 项目",
     "test_commands": "测试事件命令",

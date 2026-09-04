@@ -8,7 +8,7 @@
     "session_label": "工作階段（{suffix}）",
     "weekly_label": "每週（{suffix}）",
     "quit": "結束",
-    "autostart": "開機自動啟動",
+    "autostart": "登入時啟動",
     "restart": "重新啟動",
     "menu_project": "GitHub 專案",
     "test_commands": "測試事件命令",

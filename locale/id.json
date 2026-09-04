@@ -8,7 +8,7 @@
     "session_label": "Sesi ({suffix})",
     "weekly_label": "Mingguan ({suffix})",
     "quit": "Keluar",
-    "autostart": "Mulai dengan Windows",
+    "autostart": "Mulai saat masuk",
     "restart": "Mulai Ulang",
     "menu_project": "Proyek di GitHub",
     "test_commands": "Uji perintah event",

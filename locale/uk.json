@@ -8,7 +8,7 @@
     "session_label": "Сесія ({suffix})",
     "weekly_label": "Тиждень ({suffix})",
     "quit": "Вийти",
-    "autostart": "Запускати з Windows",
+    "autostart": "Запускати під час входу",
     "restart": "Перезапустити",
     "menu_project": "Проект на GitHub",
     "test_commands": "Тестувати команди подій",

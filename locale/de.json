@@ -8,7 +8,7 @@
     "session_label": "Sitzung ({suffix})",
     "weekly_label": "Wöchentlich ({suffix})",
     "quit": "Beenden",
-    "autostart": "Mit Windows starten",
+    "autostart": "Beim Anmelden starten",
     "restart": "Neu starten",
     "menu_project": "Projekt auf GitHub",
     "test_commands": "Ereignisbefehle testen",

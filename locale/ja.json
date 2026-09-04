@@ -8,7 +8,7 @@
     "session_label": "セッション（{suffix}）",
     "weekly_label": "週間（{suffix}）",
     "quit": "終了",
-    "autostart": "Windows起動時に開始",
+    "autostart": "ログイン時に開始",
     "restart": "再起動",
     "menu_project": "GitHubのプロジェクト",
     "test_commands": "イベントコマンドをテスト",
