@@ -11,6 +11,7 @@ the tray is deferred - see MIGRATION_PLAN.md "app.py".
 """
 from __future__ import annotations
 
+import time
 import unittest
 from unittest.mock import MagicMock, patch
 
@@ -567,6 +568,60 @@ class TestIsUserAway(unittest.TestCase):
     @patch('usage_monitor_for_claude.app.IDLE_PAUSE', 300)
     def test_active_user_not_away(self, _idle, _locked):
         self.assertFalse(self.app._is_user_away())
+
+
+# ---------------------------------------------------------------------------
+# Status-line ticking
+# ---------------------------------------------------------------------------
+
+class TestStatusLineTicking(unittest.TestCase):
+    """Tests for the window status line staying current between polls."""
+
+    def setUp(self):
+        self.app = _make_app()
+        self.app.window = MagicMock()
+        self.app.cache = MagicMock()
+        self.app.cache.update.return_value = UpdateResult(data={'five_hour': {'utilization': 42.0}})
+
+    def tearDown(self):
+        _cleanup(self.app)
+
+    def test_poll_now_restates_status_against_new_deadline(self):
+        """The window must not be left showing the deadline that just elapsed."""
+        self.app._next_poll_time = time.time() - 1
+
+        self.app._poll_now()
+
+        self.app.window.tick_status.assert_called_once()
+        _snap, next_poll_time = self.app.window.tick_status.call_args[0]
+        self.assertEqual(next_poll_time, self.app._next_poll_time)
+        self.assertGreater(next_poll_time, time.time())
+
+    @patch('usage_monitor_for_claude.app.is_workstation_locked', return_value=False)
+    @patch('usage_monitor_for_claude.app.get_idle_seconds', return_value=0)
+    def test_tick_updates_status_without_polling(self, _idle, _locked):
+        self.app._next_poll_time = time.time() + 300
+
+        self.app._tick()
+
+        self.app.window.tick_status.assert_called_once_with(self.app.cache.snapshot, self.app._next_poll_time)
+        self.app.cache.update.assert_not_called()
+
+    @patch('usage_monitor_for_claude.app.is_workstation_locked', return_value=True)
+    def test_tick_updates_status_while_user_away(self, _locked):
+        self.app._next_poll_time = time.time() + 300
+
+        self.app._tick()
+
+        self.app.window.tick_status.assert_called_once()
+
+    @patch('usage_monitor_for_claude.app.is_workstation_locked', return_value=False)
+    @patch('usage_monitor_for_claude.app.get_idle_seconds', return_value=0)
+    def test_tick_without_window_does_not_raise(self, _idle, _locked):
+        self.app.window = None
+        self.app._next_poll_time = time.time() + 300
+
+        self.app._tick()
 
 
 if __name__ == '__main__':

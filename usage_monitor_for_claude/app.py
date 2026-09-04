@@ -347,6 +347,12 @@ class XclaudeUsageApp(Gtk.Application):
         if self.window is not None:
             self.window.refresh(self.cache.snapshot, self._next_poll_time)
 
+    def _tick_window_status(self) -> None:
+        """Re-render only the window's status line, so its "updated N ago" /
+        "next update in N" counters advance between data refreshes."""
+        if self.window is not None:
+            self.window.tick_status(self.cache.snapshot, self._next_poll_time)
+
     # -- Notifications ----------------------------------------------------
 
     def _notify_or_defer(self, category: str, message: str, title: str) -> None:
@@ -553,6 +559,11 @@ class XclaudeUsageApp(Gtk.Application):
         self.update()
         self._next_poll_time = time.time() + self._calculate_poll_interval()
 
+        # update() rebuilt the window while _next_poll_time still held the
+        # previous (now elapsed) deadline; restate the status line against the
+        # deadline just scheduled.
+        self._tick_window_status()
+
     def _tick(self) -> bool:
         """Re-evaluate polling state once per second.
 
@@ -564,6 +575,7 @@ class XclaudeUsageApp(Gtk.Application):
         and flushes deferred notifications on return.
         """
         now = time.time()
+        self._tick_window_status()
 
         if self._is_user_away():
             self._away_since = self._away_since or now
