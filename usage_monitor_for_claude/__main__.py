@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import argparse
 import os
-import subprocess
 import sys
 import traceback
 
@@ -24,6 +23,7 @@ if _verbose:
     print_startup_diagnostics()
 
 from usage_monitor_for_claude.app import XclaudeUsageApp, crash_log
+from usage_monitor_for_claude.relaunch import relaunch
 from usage_monitor_for_claude.single_instance import ensure_single_instance, release_instance_lock
 
 
@@ -64,7 +64,7 @@ def main() -> int:
     release_instance_lock()
 
     if restart_requested:
-        subprocess.Popen([sys.executable, '-m', 'usage_monitor_for_claude', *sys.argv[1:]])
+        relaunch()
 
     return exit_code
 

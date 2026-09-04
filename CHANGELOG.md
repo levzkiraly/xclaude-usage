@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The window no longer grows wider and refuses to be resized back after a long error message appears in the status line - the status text is now shortened with an ellipsis and shown in full as a tooltip
 - The status line's "Updated N ago" and "Next update in N" counters no longer stay stuck at zero - they now count up and down every second as expected
+- The app menu's "Restart" item now actually restarts the app instead of only closing it
 
 ### Removed
 
