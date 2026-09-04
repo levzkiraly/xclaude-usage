@@ -65,7 +65,7 @@ No pre-built binary is published yet - run from source (see [Building from Sourc
 | Action | What happens |
 |---|---|
 | Launch normally | Opens the window - decorated, resizable, visible in the taskbar/alt-tab |
-| Click the menu button (☰) in the window | App menu: show, autostart toggle, test event commands, restart, project link, quit |
+| Click the menu button (☰) in the window | App menu: autostart toggle, test event commands, restart, project link, quit |
 
 ### Reading the progress bars
 

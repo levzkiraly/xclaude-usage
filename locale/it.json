@@ -1,6 +1,5 @@
 {
     "popup_title": "Usage Monitor for Claude",
-    "menu_show": "Mostra utilizzo Claude",
     "tooltip_title": "Utilizzo Claude",
     "account": "ACCOUNT",
     "usage": "UTILIZZO",

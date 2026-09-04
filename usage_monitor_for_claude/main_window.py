@@ -98,7 +98,6 @@ class MainWindow(Gtk.ApplicationWindow):
         deferred (see MIGRATION_PLAN.md "app.py").
         """
         menu = Gio.Menu()
-        menu.append(T['menu_show'], 'app.show')
         menu.append(T['autostart'], 'app.toggle-autostart')
 
         test_menu = Gio.Menu()

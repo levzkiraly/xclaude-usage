@@ -171,7 +171,6 @@ class XclaudeUsageApp(Gtk.Application):
             action.set_enabled(enabled)
             self.add_action(action)
 
-        add('show', self._on_show)
         add('restart', self._on_restart)
         add('open-project', self._on_open_project)
         add('quit', self._on_quit)
@@ -186,10 +185,6 @@ class XclaudeUsageApp(Gtk.Application):
         )
         autostart_action.connect('activate', self._on_toggle_autostart)
         self.add_action(autostart_action)
-
-    def _on_show(self, _action: Gio.SimpleAction, _param: None) -> None:
-        if self.window is not None:
-            self.window.present()
 
     def _on_toggle_autostart(self, action: Gio.SimpleAction, _param: None) -> None:
         new_state = not action.get_state().get_boolean()

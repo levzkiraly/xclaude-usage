@@ -1,6 +1,5 @@
 {
     "popup_title": "Usage Monitor for Claude",
-    "menu_show": "显示Claude用量",
     "tooltip_title": "Claude用量",
     "account": "账户",
     "usage": "用量",
